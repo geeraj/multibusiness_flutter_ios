@@ -149,15 +149,15 @@ class _ShopHomePageState extends State<ShopHomePage> {
 
     _bannerItems = [
       {
-        'image': 'assets/banner1.png',
+        'image': 'assets/banner1.jpeg',
         'url': 'https://www.velluvom.com/',
       },
       {
-        'image': 'assets/banner2.png',
+        'image': 'assets/banner2.jpeg',
         'url': 'https://www.velluvom.com/',
       },
       {
-        'image': 'assets/banner3.png',
+        'image': 'assets/banner1.jpeg',
         'url': 'https://www.velluvom.com/',
       },
     ];
@@ -327,10 +327,10 @@ class _ShopHomePageState extends State<ShopHomePage> {
                               borderRadius: BorderRadius.circular(8),
                               child:
 
-                             Image.network(imageUrl!,
-                              width: 50,
-                              height: 50,
-                              fit: BoxFit.cover,),
+                              Image.network(imageUrl!,
+                                width: 50,
+                                height: 50,
+                                fit: BoxFit.cover,),
 
                               /*Image.asset(
                                 'assets/velluvom.png',
@@ -339,8 +339,8 @@ class _ShopHomePageState extends State<ShopHomePage> {
                               ),*/
 
                             ),
-                           title:
-                              Text(
+                            title:
+                            Text(
                               restaurant['name']!,
                               style: TextStyle(fontWeight: FontWeight.bold),
                             ),
@@ -398,303 +398,303 @@ class RestaurantDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    try{  
-    double lat = double.parse(restaurant['lat']);
+    try{
+      //double lat = double.parse(restaurant['lat']);
 
-    
-    double lng = double.parse(restaurant['lng']);
-    print('Restaurant: ${restaurant['name']}');
-    LatLng position = LatLng(lat, lng);
-    print('Restaurant1: ${restaurant['name']}');
-    final List<dynamic> imageUrls = restaurant['images'] ?? [];
-    print('Restaurant2: ${restaurant['name']}');
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(restaurant['name']!),
-        actions: [
-          IconButton(
-            icon: Icon(
-              isFavorite ? Icons.favorite : Icons.favorite_border,
-              color: isFavorite ? Colors.red : Colors.white,
-            ),
-            onPressed: onFavoriteToggle,
-          )
-        ],
-      ),
-      body: ListView(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(12.0),
-            child: Container(
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.blueAccent, width: 2),
-                borderRadius: BorderRadius.circular(16),
+
+      //double lng = double.parse(restaurant['lng']);
+      //print('Restaurant: ${restaurant['name']}');
+      LatLng position = LatLng(3.1292, 101.6861);
+      //print('Restaurant1: ${restaurant['name']}');
+      final List<dynamic> imageUrls = restaurant['images'] ?? [];
+      //print('Restaurant2: ${restaurant['name']}');
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(restaurant['name']!),
+          actions: [
+            IconButton(
+              icon: Icon(
+                isFavorite ? Icons.favorite : Icons.favorite_border,
+                color: isFavorite ? Colors.red : Colors.white,
               ),
-              child: GridView.builder(
-                physics: NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                padding: const EdgeInsets.all(8),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 5,
-                  mainAxisSpacing: 6,
-                  crossAxisSpacing: 6,
+              onPressed: onFavoriteToggle,
+            )
+          ],
+        ),
+        body: ListView(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: Container(
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.blueAccent, width: 2),
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                itemCount:imageUrls.length-1,
-                itemBuilder: (context, index) {
-                  print('Restaurant3.1: ${restaurant['name']}');
-                  final imagePath=imageUrls[index + 1];
-                  //final imagePath = 'assets/images/${index + 1}.jpg';
-                  print('Restaurant3: ${restaurant['name']}');
-                  print('RestaurantGeture Decor ${imagePath}');
-                  return GestureDetector(
-                    onTap: () {
-                      print('RestaurantGeture Decor ${imagePath}');
-                      showDialog(
-                        context: context,
-                        builder: (_) => Dialog(
-                          child: Container(
-                            padding: EdgeInsets.all(8),
-                            child: //Image.asset(imagePath, fit: BoxFit.contain),
+                child: GridView.builder(
+                  physics: NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.all(8),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 5,
+                    mainAxisSpacing: 6,
+                    crossAxisSpacing: 6,
+                  ),
+                  itemCount:imageUrls.length-1,
+                  itemBuilder: (context, index) {
+                    print('Restaurant3.1: ${restaurant['name']}');
+                    final imagePath=imageUrls[index + 1];
+                    //final imagePath = 'assets/images/${index + 1}.jpg';
+                    print('Restaurant3: ${restaurant['name']}');
+                    print('RestaurantGeture Decor ${imagePath}');
+                    return GestureDetector(
+                      onTap: () {
+                        print('RestaurantGeture Decor ${imagePath}');
+                        showDialog(
+                          context: context,
+                          builder: (_) => Dialog(
+                            child: Container(
+                              padding: EdgeInsets.all(8),
+                              child: //Image.asset(imagePath, fit: BoxFit.contain),
 
-                            Image.network(imagePath, fit: BoxFit.contain,),
+                              Image.network(imagePath, fit: BoxFit.contain,),
+                            ),
                           ),
-                        ),
-                      );
-                      print('RestaurantDecor: ${restaurant['name']}');
-                    },
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: //Image.asset(imagePath, fit: BoxFit.cover),
-                          Image.network(imagePath, fit: BoxFit.cover),
-                    ),
-                  );
+                        );
+                        print('RestaurantDecor: ${restaurant['name']}');
+                      },
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: //Image.asset(imagePath, fit: BoxFit.cover),
+                        Image.network(imagePath, fit: BoxFit.cover),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+
+            Container(
+              height: 250,
+              child: GoogleMap(
+                initialCameraPosition: CameraPosition(target: position, zoom: 15),
+                markers: {
+                  Marker(
+                    markerId: MarkerId('restaurant'),
+                    position: position,
+                    infoWindow: InfoWindow(title: restaurant['name']),
+                  )
                 },
               ),
             ),
-          ),
 
-          Container(
-            height: 250,
-            child: GoogleMap(
-              initialCameraPosition: CameraPosition(target: position, zoom: 15),
-              markers: {
-                Marker(
-                  markerId: MarkerId('restaurant'),
-                  position: position,
-                  infoWindow: InfoWindow(title: restaurant['name']),
-                )
-              },
-            ),
-          ),
-
-          // Restaurant Details with Gradient
-          Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Color(0xFF0861B5), Color(0xFF2A8DDF)],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
+            // Restaurant Details with Gradient
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Color(0xFF0861B5), Color(0xFF2A8DDF)],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                ),
               ),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  restaurant['name']!,
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
-                ),
-
-
-                SizedBox(height: 12),
-                Divider(color: Colors.white70),
-
-                // Address
-                ListTile(
-                  leading: Icon(Icons.location_on, color: Colors.white),
-                  title: Text('Address', style: TextStyle(color: Colors.white)),
-                  subtitle: Text(restaurant['address']!, style: TextStyle(color: Colors.white70)),
-                ),
-                Divider(color: Colors.white30, height: 0),
-
-                // Location
-                ListTile(
-                  leading: Icon(Icons.map, color: Colors.white),
-                  title: Text('Location', style: TextStyle(color: Colors.white)),
-                  subtitle: Text(restaurant['city']!, style: TextStyle(color: Colors.white70)),
-                ),
-
-                Divider(color: Colors.white30, height: 0),
-
-                // Postcode
-                ListTile(
-                  leading: Icon(Icons.markunread_mailbox, color: Colors.white),
-                  title: Text('Postcode', style: TextStyle(color: Colors.white)),
-                  subtitle: Text(restaurant['postcode']!, style: TextStyle(color: Colors.white70)),
-                ),
-
-                SizedBox(height: 16),
-
-
-
-                ExpansionTile(
-                  leading: Icon(Icons.access_time, color: Colors.white),
-                  title: Text('Working Hours', style: TextStyle(color: Colors.white)),
-                  children: (restaurant['working_hours'] as List<dynamic>)
-                      .map((line) => Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(line.toString(), style: TextStyle(color: Colors.white70)),
-                    ),
-                  ))
-                      .toList(),
-                ),
-
-                // Description
-                Divider(color: Colors.white30),
-                ListTile(
-                  leading: Icon(Icons.info_outline, color: Colors.white),
-                  title: Text('Description', style: TextStyle(color: Colors.white)),
-                  subtitle: Text(
-                    restaurant['description'] ?? 'No description available',
-                    style: TextStyle(color: Colors.white70),
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    restaurant['name']!,
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
                   ),
-                ),
 
-                // Contact Number
-                Divider(color: Colors.white30),
-                ListTile(
-                  leading: Icon(Icons.phone, color: Colors.white),
-                  title: Text('Contact Number', style: TextStyle(color: Colors.white)),
-                  subtitle: Text(
-                    restaurant['phone'] ?? 'Not available',
-                    style: TextStyle(color: Colors.white70),
+
+                  SizedBox(height: 12),
+                  Divider(color: Colors.white70),
+
+                  // Address
+                  ListTile(
+                    leading: Icon(Icons.location_on, color: Colors.white),
+                    title: Text('Address', style: TextStyle(color: Colors.white)),
+                    subtitle: Text(restaurant['address']!, style: TextStyle(color: Colors.white70)),
                   ),
-                ),
+                  Divider(color: Colors.white30, height: 0),
 
-                // Instagram
-                Divider(color: Colors.white30),
-                ListTile(
-                  leading: Icon(Icons.camera_alt, color: Colors.white),
-                  title: Text('Instagram', style: TextStyle(color: Colors.white)),
-                  subtitle: GestureDetector(
-                    onTap: () async {
-                      final url = restaurant['instagram'] ?? '';
-                      if (await canLaunchUrl(Uri.parse(url))) {
-                        await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-                      }
-                    },
-                    child: Text(
-                      restaurant['instagram'] ?? 'Not available',
-                      style: TextStyle(color: Colors.lightBlueAccent, decoration: TextDecoration.underline),
+                  // Location
+                  ListTile(
+                    leading: Icon(Icons.map, color: Colors.white),
+                    title: Text('Location', style: TextStyle(color: Colors.white)),
+                    subtitle: Text(restaurant['city']!, style: TextStyle(color: Colors.white70)),
+                  ),
+
+                  Divider(color: Colors.white30, height: 0),
+
+                  // Postcode
+                  ListTile(
+                    leading: Icon(Icons.markunread_mailbox, color: Colors.white),
+                    title: Text('Postcode', style: TextStyle(color: Colors.white)),
+                    subtitle: Text(restaurant['postcode']!, style: TextStyle(color: Colors.white70)),
+                  ),
+
+                  SizedBox(height: 16),
+
+
+
+                  ExpansionTile(
+                    leading: Icon(Icons.access_time, color: Colors.white),
+                    title: Text('Working Hours', style: TextStyle(color: Colors.white)),
+                    children: (restaurant['working_hours'] as List<dynamic>)
+                        .map((line) => Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(line.toString(), style: TextStyle(color: Colors.white70)),
+                      ),
+                    ))
+                        .toList(),
+                  ),
+
+                  // Description
+                  Divider(color: Colors.white30),
+                  ListTile(
+                    leading: Icon(Icons.info_outline, color: Colors.white),
+                    title: Text('Description', style: TextStyle(color: Colors.white)),
+                    subtitle: Text(
+                      restaurant['description'] ?? 'No description available',
+                      style: TextStyle(color: Colors.white70),
                     ),
                   ),
-                ),
 
-                // Facebook
-                Divider(color: Colors.white30),
-                ListTile(
-                  leading: Icon(Icons.facebook, color: Colors.white),
-                  title: Text('Facebook', style: TextStyle(color: Colors.white)),
-                  subtitle: GestureDetector(
-                    onTap: () async {
-                      final url = restaurant['facebook'] ?? '';
-                      if (await canLaunchUrl(Uri.parse(url))) {
-                        await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-                      }
-                    },
-                    child: Text(
-                      restaurant['facebook'] ?? 'Not available',
-                      style: TextStyle(color: Colors.lightBlueAccent, decoration: TextDecoration.underline),
+                  // Contact Number
+                  Divider(color: Colors.white30),
+                  ListTile(
+                    leading: Icon(Icons.phone, color: Colors.white),
+                    title: Text('Contact Number', style: TextStyle(color: Colors.white)),
+                    subtitle: Text(
+                      restaurant['phone'] ?? 'Not available',
+                      style: TextStyle(color: Colors.white70),
                     ),
                   ),
-                ),
 
-                // TikTok
-                Divider(color: Colors.white30),
-                ListTile(
-                  leading: Icon(Icons.video_collection, color: Colors.white),
-                  title: Text('TikTok', style: TextStyle(color: Colors.white)),
-                  subtitle: GestureDetector(
-                    onTap: () async {
-                      final url = restaurant['tiktok'] ?? '';
-                      if (await canLaunchUrl(Uri.parse(url))) {
-                        await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-                      }
-                    },
-                    child: Text(
-                      restaurant['tiktok'] ?? 'Not available',
-                      style: TextStyle(color: Colors.lightBlueAccent, decoration: TextDecoration.underline),
+                  // Instagram
+                  Divider(color: Colors.white30),
+                  ListTile(
+                    leading: Icon(Icons.camera_alt, color: Colors.white),
+                    title: Text('Instagram', style: TextStyle(color: Colors.white)),
+                    subtitle: GestureDetector(
+                      onTap: () async {
+                        final url = restaurant['instagram'] ?? '';
+                        if (await canLaunchUrl(Uri.parse(url))) {
+                          await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+                        }
+                      },
+                      child: Text(
+                        restaurant['instagram'] ?? 'Not available',
+                        style: TextStyle(color: Colors.lightBlueAccent, decoration: TextDecoration.underline),
+                      ),
                     ),
                   ),
-                ),
 
-                // Website
-                Divider(color: Colors.white30),
-                ListTile(
-                  leading: Icon(Icons.language, color: Colors.white),
-                  title: Text('Website', style: TextStyle(color: Colors.white)),
-                  subtitle: GestureDetector(
-                    onTap: () async {
-                      final url = restaurant['website'] ?? '';
-                      if (url.isNotEmpty && await canLaunchUrl(Uri.parse(url))) {
-                        await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+                  // Facebook
+                  Divider(color: Colors.white30),
+                  ListTile(
+                    leading: Icon(Icons.facebook, color: Colors.white),
+                    title: Text('Facebook', style: TextStyle(color: Colors.white)),
+                    subtitle: GestureDetector(
+                      onTap: () async {
+                        final url = restaurant['facebook'] ?? '';
+                        if (await canLaunchUrl(Uri.parse(url))) {
+                          await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+                        }
+                      },
+                      child: Text(
+                        restaurant['facebook'] ?? 'Not available',
+                        style: TextStyle(color: Colors.lightBlueAccent, decoration: TextDecoration.underline),
+                      ),
+                    ),
+                  ),
+
+                  // TikTok
+                  Divider(color: Colors.white30),
+                  ListTile(
+                    leading: Icon(Icons.video_collection, color: Colors.white),
+                    title: Text('TikTok', style: TextStyle(color: Colors.white)),
+                    subtitle: GestureDetector(
+                      onTap: () async {
+                        final url = restaurant['tiktok'] ?? '';
+                        if (await canLaunchUrl(Uri.parse(url))) {
+                          await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+                        }
+                      },
+                      child: Text(
+                        restaurant['tiktok'] ?? 'Not available',
+                        style: TextStyle(color: Colors.lightBlueAccent, decoration: TextDecoration.underline),
+                      ),
+                    ),
+                  ),
+
+                  // Website
+                  Divider(color: Colors.white30),
+                  ListTile(
+                    leading: Icon(Icons.language, color: Colors.white),
+                    title: Text('Website', style: TextStyle(color: Colors.white)),
+                    subtitle: GestureDetector(
+                      onTap: () async {
+                        final url = restaurant['website'] ?? '';
+                        if (url.isNotEmpty && await canLaunchUrl(Uri.parse(url))) {
+                          await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Website link is not available')),
+                          );
+                        }
+                      },
+                      child: Text(
+                        restaurant['website'] ?? 'Not available',
+                        style: TextStyle(color: Colors.lightBlueAccent, decoration: TextDecoration.underline),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 12),
+                  ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: Color(0xFF0861B5),
+                    ),
+                    icon: Icon(Icons.navigation),
+                    label: Text("Open in Google Maps"),
+                    onPressed: () async {
+                      print('Restaurant4.1: ${restaurant['name']}');
+                      final uri = Uri.parse("https://www.google.com/maps/dir/?api=1&destination=3.1292,101.6861");
+                      print('Restaurant4.2: ${restaurant['name']}');
+                      if (await canLaunchUrl(uri)) {
+                        await launchUrl(uri, mode: LaunchMode.externalApplication);
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Website link is not available')),
+                          SnackBar(content: Text("Could not launch Maps")),
                         );
                       }
                     },
-                    child: Text(
-                      restaurant['website'] ?? 'Not available',
-                      style: TextStyle(color: Colors.lightBlueAccent, decoration: TextDecoration.underline),
-                    ),
                   ),
-                ),
-                /*SizedBox(height: 12),
-                ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: Color(0xFF0861B5),
-                  ),
-                  icon: Icon(Icons.navigation),
-                  label: Text("Open in Google Maps"),
-                  onPressed: () async {
-                    print('Restaurant4.1: ${restaurant['name']}');
-                    final uri = Uri.parse("https://www.google.com/maps/dir/?api=1&destination=$lat,$lng");
-                    print('Restaurant4.2: ${restaurant['name']}');
-                    if (await canLaunchUrl(uri)) {
-                      await launchUrl(uri, mode: LaunchMode.externalApplication);
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text("Could not launch Maps")),
-                      );
-                    }
-                  },
-                ),*/
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
-    );
-  }
-    catch (e, stack) {
-    print('🔥 Error in RestaurantDetailPage.build: $e');
-    print('📌 Stack trace:\n$stack');
-    return Scaffold(
-      appBar: AppBar(title: Text("Error")),
-      body: Center(
-        child: Text(
-          'An error occurred:\n$e',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.red),
+          ],
         ),
-      ),
-    );
+      );
     }
-    
+    catch (e, stack) {
+      print('🔥 Error in RestaurantDetailPage.build: $e');
+      print('📌 Stack trace:\n$stack');
+      return Scaffold(
+        appBar: AppBar(title: Text("Error")),
+        body: Center(
+          child: Text(
+            'An error occurred:\n$e',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.red),
+          ),
+        ),
+      );
+    }
+
   }
 }
 

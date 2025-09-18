@@ -41,11 +41,17 @@ dependencies:
   animated_text_kit: ^4.2.2
   http: ^0.13.6
   logger: ^2.0.2
-
+  flutter_launcher_icons: ^0.13.1 # use latest version
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_lints: ^5.0.0
+
+# flutter_launcher_icons config goes here (outside dev_dependencies)
+flutter_launcher_icons:
+  ios: true
+  image_path: "assets/velluvom_app_logo.png"
 
 
   # The "flutter_lints" package below contains a set of recommended lints to
@@ -62,12 +68,10 @@ dev_dependencies:
 flutter:
   assets:
     - assets/velluvom.png
-    - assets/banner1.png
-    - assets/banner2.png
-    - assets/banner3.png
-    - assets/announcement1.png
-    - assets/announcement2.png
-    - assets/announcement3.png
+    - assets/banner1.jpeg
+    - assets/banner2.jpeg
+    - assets/Announcement1.png
+    - assets/Announcement2.png
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
@@ -104,3 +108,5 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+

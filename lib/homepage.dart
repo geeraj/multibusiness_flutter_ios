@@ -152,16 +152,16 @@ class LoginScreen extends StatelessWidget {
                       child: Column(
                         children: [
 
-                          Text(
+                          /*Text(
                             'Contact Admin',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
                             ),
-                          ),
+                          ),*/
 
-                          GestureDetector(
+                          /*GestureDetector(
                             onTap: () async {
                               final phoneNumber = '60136268080';
                               final whatsappUri = Uri.parse('https://wa.me/$phoneNumber');
@@ -181,7 +181,7 @@ class LoginScreen extends StatelessWidget {
                                 decoration: TextDecoration.underline,
                               ),
                             ),
-                          ),
+                          ),*/
                           GestureDetector(
                             onTap: () async {
                               final Uri webUri = Uri.parse('https://www.velluvom.com');
